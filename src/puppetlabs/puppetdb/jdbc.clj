@@ -564,8 +564,8 @@
             rewrite-batched-inserts]
      :as _db-spec}
     metrics-registry]
-   (let [conn-lifetime-ms (some-> conn-max-age pl-time/to-millis)
-         conn-max-age-ms (some-> conn-lifetime pl-time/to-millis)
+   (let [conn-max-age-ms (some-> conn-max-age pl-time/to-millis)
+         conn-lifetime-ms (some-> conn-lifetime pl-time/to-millis)
          config (HikariConfig.)]
      (doto config
        (.setJdbcUrl (str "jdbc:" subprotocol ":" subname))
@@ -594,8 +594,7 @@
      (some->> pool-name (.setPoolName config))
      (some->> connection-timeout (.setConnectionTimeout config))
      (some->> maximum-pool-size (.setMaximumPoolSize config))
-     (when (and conn-max-age-ms conn-lifetime-ms (> conn-max-age-ms conn-lifetime-ms))
-       (some->> conn-max-age-ms (.setIdleTimeout config)))
+     (some->> conn-max-age-ms (.setIdleTimeout config))
      (some->> conn-lifetime-ms (.setMaxLifetime config))
      (some->> read-only? (.setReadOnly config))
      (some->> (or user username) str (.setUsername config))

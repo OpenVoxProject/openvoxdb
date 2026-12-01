@@ -6,7 +6,8 @@
                      insert-entries
                      defaulted-read-db-config
                      defaulted-write-db-config
-                     call-with-antonym-test-database]]))
+                     call-with-antonym-test-database]])
+  (:import (com.zaxxer.hikari HikariConfig)))
 
 (defmacro deftest-antonyms [name & body]
   `(deftest ~name
@@ -57,7 +58,40 @@
                                     (assoc :maximum-pool-size 5)
                                     subject/pooled-datasource
                                     :datasource)]
-          (is (= 5 (.getMaximumPoolSize data-source))))))))
+          (is (= 5 (.getMaximumPoolSize data-source)))))))
+
+  (testing "conn-max-age sets the idle timeout and conn-lifetime the max lifetime"
+    (call-with-antonym-test-database
+      (fn []
+        (with-open [data-source (-> *db*
+                                    (assoc :conn-max-age 5 :conn-lifetime 20)
+                                    defaulted-read-db-config
+                                    subject/pooled-datasource
+                                    :datasource)]
+          (is (= (* 5 60 1000) (.getIdleTimeout data-source)))
+          (is (= (* 20 60 1000) (.getMaxLifetime data-source)))))))
+
+  (testing "conn-max-age and conn-lifetime are applied independently of each other"
+    (call-with-antonym-test-database
+      (fn []
+        (with-open [data-source (-> *db*
+                                    (assoc :conn-max-age 20 :conn-lifetime 5)
+                                    defaulted-read-db-config
+                                    subject/pooled-datasource
+                                    :datasource)]
+          (is (= (* 20 60 1000) (.getIdleTimeout data-source)))
+          (is (= (* 5 60 1000) (.getMaxLifetime data-source)))))))
+
+  (testing "the max lifetime keeps the HikariCP default when conn-lifetime is not supplied"
+    (call-with-antonym-test-database
+      (fn []
+        (with-open [data-source (-> *db*
+                                    (assoc :conn-max-age 5)
+                                    defaulted-read-db-config
+                                    subject/pooled-datasource
+                                    :datasource)]
+          (is (= (* 5 60 1000) (.getIdleTimeout data-source)))
+          (is (= (.getMaxLifetime (HikariConfig.)) (.getMaxLifetime data-source))))))))
 
 (deftest-antonyms query-to-vec
   (testing "query string only"

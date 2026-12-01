@@ -479,6 +479,11 @@ for reads, so the total number of connections used will be twice this setting.
 The maximum time (in minutes), for a pooled connection to remain
 unused before it is closed off.
 
+HikariCP only applies this setting when the pool is not fixed-size,
+that is when its minimum number of idle connections is lower than
+`maximum-pool-size`. OpenVoxDB does not set a minimum, so the pool is
+fixed-size and this setting currently has no effect.
+
 If not supplied, the default value is 60 minutes.
 
 ### `conn-lifetime`
@@ -488,8 +493,7 @@ open. Any connections older than this setting will be closed
 off. Connections currently in use will not be affected until they are
 returned to the pool.
 
-If not supplied, we won't terminate connections based on their age
-alone.
+If not supplied, the HikariCP default of 30 minutes applies.
 
 ### `connection-timeout`
 
@@ -598,6 +602,11 @@ The default value is 10.
 The maximum time (in minutes) for a pooled connection to remain
 unused before it is closed off.
 
+HikariCP only applies this setting when the pool is not fixed-size,
+that is when its minimum number of idle connections is lower than
+`maximum-pool-size`. OpenVoxDB does not set a minimum, so the pool is
+fixed-size and this setting currently has no effect.
+
 If not supplied, the default value is 60 minutes.
 
 ### `conn-lifetime`
@@ -607,8 +616,7 @@ open. Any connections older than this setting will be closed
 off. Connections currently in use will not be affected until they are
 returned to the pool.
 
-If not supplied, we won't terminate connections based on their age
-alone.
+If not supplied, the HikariCP default of 30 minutes applies.
 
 ### `connection-timeout`
 
