@@ -157,7 +157,7 @@
                          [com.github.seancorfield/honeysql "2.8.85"]
                          [com.github.seancorfield/next.jdbc "1.4.72"]
                          [com.rpl/specter "1.1.6"]
-                         [com.taoensso/nippy "3.9.0" :exclusions [org.tukaani/xz]]
+                         [com.taoensso/nippy "3.10.1" :exclusions [org.tukaani/xz]]
                          [com.zaxxer/HikariCP "7.1.0"]
                          [commons-codec "1.23.0"]
                          [commons-io "2.22.0"]
