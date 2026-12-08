@@ -2,6 +2,22 @@
 
 All notable changes to this project will be documented in this file.
 
+## [8.19.0](https://github.com/openvoxproject/openvoxdb/tree/8.19.0) (2026-12-08)
+
+[Full Changelog](https://github.com/openvoxproject/openvoxdb/compare/8.18.1...8.19.0)
+
+**Fixed bugs:**
+
+- \[Backport 8.x\] Fix swapped pool lifetime settings [\#691](https://github.com/OpenVoxProject/openvoxdb/pull/691) ([OpenVoxProjectBot](https://github.com/OpenVoxProjectBot))
+
+**Security fixes:**
+
+- Update dependency org.bouncycastle:bcpkix-jdk18on to v1.87 \(8.x\) [\#652](https://github.com/OpenVoxProject/openvoxdb/pull/652) ([renovate[bot]](https://github.com/apps/renovate))
+
+**Closed issues:**
+
+- \[Bug\]: conn-max-age and conn-lifetime database settings are swapped in the connection pool [\#686](https://github.com/OpenVoxProject/openvoxdb/issues/686)
+
 ## [8.18.1](https://github.com/openvoxproject/openvoxdb/tree/8.18.1) (2026-11-20)
 
 [Full Changelog](https://github.com/openvoxproject/openvoxdb/compare/8.18.0...8.18.1)
