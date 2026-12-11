@@ -129,7 +129,7 @@
   ;; Override onMaxLength which is called when
   ;; the max count is reached during a read operation.
   (proxy [BoundedInputStream] [stream max-size]
-    (onMaxLength [max-count read-count]
+    (onMaxLength [_ _]
       ;; We don't trust skip; it appears to just invoke InputStream
       ;; skip which claims to allocate at least one buffer (of
       ;; unspecified size) per request.
