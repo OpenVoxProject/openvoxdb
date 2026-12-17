@@ -161,7 +161,7 @@
                          [com.zaxxer/HikariCP "7.1.0"]
                          [commons-codec "1.23.0"]
                          [commons-io "2.22.0"]
-                         [compojure "1.7.2"]
+                         [compojure "1.8.0"]
                          [ch.qos.logback/logback-classic ~logback-version]
                          [ch.qos.logback/logback-core ~logback-version]
                          [digest "1.4.10"]
