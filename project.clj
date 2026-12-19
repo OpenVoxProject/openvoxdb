@@ -166,7 +166,7 @@
                          [ch.qos.logback/logback-core ~logback-version]
                          [digest "1.4.10"]
                          [fast-zip "0.7.0"]
-                         [instaparse "1.5.0"]
+                         [instaparse "1.5.2"]
                          [metrics-clojure "2.10.0"]
                          [murphy "0.5.3"]
                          ;; NOTE: Versions after 8.1 bring in Jackson 3.x.
