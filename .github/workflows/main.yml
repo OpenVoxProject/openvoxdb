@@ -26,8 +26,8 @@ jobs:
           # terminus rspec tests
           - rspec/pup-main
           # agent, server, db integration tests
-          - int/openjdk21/pup-main/srv-main/pg-18/rich
-          - int/openjdk25/pup-main/srv-main/pg-18/rich
+          - int/openjdk21/pup-main/srv-main/pg-19/rich
+          - int/openjdk25/pup-main/srv-main/pg-19/rich
 
 
         os: [ubuntu-26.04]
@@ -46,20 +46,24 @@ jobs:
 
           # unit
           # jdk 25
-          - flavor: core+ext/openjdk25/pg-18
+          - flavor: core+ext/openjdk25/pg-19
             os: ubuntu-26.04
             ruby: '4.0'
           # jdk 21
+          - flavor: core+ext/openjdk21/pg-19
+            os: ubuntu-26.04
+            ruby: '4.0'
+          # previous PostgreSQL major
           - flavor: core+ext/openjdk21/pg-18
             os: ubuntu-26.04
             ruby: '4.0'
           # Extra tests
-          - flavor: core+ext/openjdk21/pg-18
+          - flavor: core+ext/openjdk21/pg-19
             os: ubuntu-26.04
             ruby: '4.0'
             drop-joins: by-request
           # FIPS
-          - flavor: core+ext/openjdk21/pg-18
+          - flavor: core+ext/openjdk21/pg-19
             os: ubuntu-26.04
             ruby: '4.0'
             lein-profile: fips
