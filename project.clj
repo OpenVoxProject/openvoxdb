@@ -144,7 +144,7 @@
                          [cheshire "6.2.1"]
                          [clj-commons/clj-yaml "1.0.30"]
                          [clj-commons/fs "1.6.312"]
-                         [clj-http "3.13.1"]
+                         [clj-http "3.14.0"]
                          [clj-kondo "2026.12.07"]
                          [clj-stacktrace "0.2.8"]
                          [com.fasterxml.jackson.core/jackson-core ~jackson-version]
