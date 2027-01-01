@@ -47,7 +47,7 @@ group :test do
   gem 'syslog'
   gem 'puppet-pson', '~> 1.1'
 
-  gem 'mocha', '~> 3.1'
+  gem 'mocha', '~> 4.0'
 end
 
 group :development do
